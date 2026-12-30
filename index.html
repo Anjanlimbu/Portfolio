@@ -615,8 +615,9 @@ addEventListener('load',()=>{
   let px=.3,py=.25,moved=0,seen=true,t0=0,raf=0;
   addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;moved=performance.now()});
   /* hover reveal: the real photo shows through a soft circle under the pointer */
-  const R=130,lens=document.createElement('canvas'),lg=lens.getContext('2d');
-  lens.width=lens.height=R*2;
+  const R=105,lens=document.createElement('canvas'),lg=lens.getContext('2d'),mask=document.createElement('canvas'),mg=mask.getContext('2d');
+  lens.width=lens.height=mask.width=mask.height=R*2;
+  const seed=[Math.random()*9,Math.random()*9,Math.random()*9]; /* a different shape on every visit */
   let over=false,open=0;
   const hover=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;moved=performance.now();over=true;
    document.documentElement.classList.add('peek');if(still&&!raf)raf=requestAnimationFrame(draw)};
@@ -626,16 +627,18 @@ addEventListener('load',()=>{
   function reveal(){
    open=still?+over:open+(over-open)*.18;
    if(open<.02)return;
-   const x=px*W,y=py*H,r=R*open;
-   lg.globalCompositeOperation='source-over';lg.clearRect(0,0,R*2,R*2);
-   lg.drawImage(source,R-x,R-y,W,H);
-   const m=lg.createRadialGradient(R,R,0,R,R,r);m.addColorStop(.65,'#000');m.addColorStop(1,'#0000');
-   lg.globalCompositeOperation='destination-in';lg.fillStyle=m;lg.fillRect(0,0,R*2,R*2);
+   const x=px*W,y=py*H,t=still?0:performance.now()/1000;
+   /* wobbly blob; drawn off-canvas so only its blurred shadow lands, giving a smooth edge in every browser */
+   mg.clearRect(0,0,R*2,R*2);mg.beginPath();
+   for(let i=0;i<=72;i++){const a=i/72*6.283,
+     r=R*.62*open*(1+.13*Math.sin(2*a+seed[0]+t*1.3)+.09*Math.sin(3*a+seed[1]-t*1.7)+.05*Math.sin(5*a+seed[2]+t*2.1));
+    mg.lineTo(R-R*4+Math.cos(a)*r,R+Math.sin(a)*r)}
+   mg.closePath();mg.shadowColor='#000';mg.shadowBlur=18;mg.shadowOffsetX=R*4;mg.fill();
+   lg.globalCompositeOperation='source-over';lg.clearRect(0,0,R*2,R*2);lg.drawImage(mask,0,0);
+   lg.globalCompositeOperation='source-in';lg.drawImage(source,R-x,R-y,W,H);
    g.globalAlpha=1;
-   /* clear the dots under the circle so they don't wash out the photo */
-   g.globalCompositeOperation='destination-out';
-   const c=g.createRadialGradient(x,y,0,x,y,r);c.addColorStop(.65,'#000');c.addColorStop(1,'#0000');
-   g.fillStyle=c;g.fillRect(x-r,y-r,r*2,r*2);
+   /* clear the dots under the blob so they don't wash out the photo */
+   g.globalCompositeOperation='destination-out';g.drawImage(mask,x-R,y-R);
    g.globalCompositeOperation='source-over';g.drawImage(lens,x-R,y-R);
   }
   let fly=null,flown=still;
