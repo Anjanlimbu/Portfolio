@@ -596,7 +596,7 @@ addEventListener('load',()=>{
   x.fillStyle='#afdde5';x.font='800 210px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('AL',200,200);build(c)};
  src.src='photo.png';
  function build(source){
-  const w=source.width,h=source.height,n=150,m=Math.max(1,Math.round(n*h/w));
+  const w=source.width,h=source.height,n=190,m=Math.max(1,Math.round(n*h/w));
   const off=document.createElement('canvas');off.width=n;off.height=m;
   const o=off.getContext('2d');o.drawImage(source,0,0,n,m);
   let d;try{d=o.getImageData(0,0,n,m).data}catch(e){return} /* opened as a local file: keep the plain photo */
@@ -610,21 +610,25 @@ addEventListener('load',()=>{
   for(let y=0;y<m;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4;if(d[i+3]<90)continue;
    const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255,a=Math.random()*6.283;
    P.push({x:(x+.5)*s,y:(y+.5)*s,z:l-.5,sx:W/2+Math.cos(a)*W*.48,sy:H/2+Math.sin(a)*H*.48,r:Math.random(),
-    c:`rgb(${d[i]*.75+44|0},${d[i+1]*.75+55|0},${d[i+2]*.75+57|0})`});}
+    l,c:`rgb(${70+l*170|0},${92+l*160|0},${88+l*125|0})`});}
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let px=.3,py=.25,moved=0,seen=true,t0=0,raf=0;
   addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;moved=performance.now()});
   function draw(now){
    t0=t0||now;const t=(now-t0)/1000;
    if(!still&&now-moved>2500){px=.5+.4*Math.sin(t*.6);py=.35+.25*Math.cos(t*.45)}
-   g.clearRect(0,0,W,H);
-   for(const p of P){
-    let e=still?1:Math.max(0,Math.min(1,(t-p.r*.9)/1.4));e=1-(1-e)**3;
-    const tx=p.x+(px-.5)*p.z*46+(still?0:Math.sin(t*1.4+p.r*60)*.8),ty=p.y+(py-.5)*p.z*30;
-    const x=p.sx+(tx-p.sx)*e,y=p.sy+(ty-p.sy)*e,lit=Math.max(0,1-Math.hypot(x-px*W,y-py*H)/190);
-    g.globalAlpha=Math.min(1,.62+lit*.5);g.fillStyle=p.c;const q=s*(.62+p.r*.22+lit*.45);g.fillRect(x-q/2,y-q/2,q,q);
-   }
-   raf=!still&&seen?requestAnimationFrame(draw):0;
+       g.clearRect(0,0,W,H);
+    g.globalCompositeOperation='lighter';
+    const turn=still?0:px-.5,tilt=still?0:py-.5,band=still?-9:((t+3)%6)/2.2;
+    for(const p of P){
+     let e=still?1:Math.max(0,Math.min(1,(t-p.r*1.2)/1.4));e=1-(1-e)**3;
+     const tx=p.x+turn*p.z*60+(still?0:Math.sin(t*1.4+p.r*60)*.7),ty=p.y+tilt*p.z*38;
+     const x=p.sx+(tx-p.sx)*e,y=p.sy+(ty-p.sy)*e;
+     const lit=Math.max(0,1-Math.hypot(x-px*W,y-py*H)/220),shine=Math.max(0,1-Math.abs((x+y)/(W+H)-band)*12);
+     g.globalAlpha=Math.min(1,.28+p.l*.45+lit*.5+shine*.5);g.fillStyle=p.c;
+     const q=s*(.4+p.r*p.r*.7+lit*.35+shine*.4);g.beginPath();g.arc(x,y,q/2,0,6.283);g.fill();
+    }
+raf=!still&&seen?requestAnimationFrame(draw):0;
   }
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(draw)}).observe(cv);
  }
@@ -923,5 +927,19 @@ const frame=now=>{const k=1-Math.exp(-Math.min(now-prev,50)/160);prev=now;const 
 const go=()=>{if(!raf){prev=performance.now();raf=requestAnimationFrame(frame)}};
 ['scroll','resize','load','focusin'].forEach(n=>addEventListener(n,go,{passive:true}));go();
 })();
+</script>
+<style>
+.lamp{position:fixed;left:0;top:0;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;pointer-events:none;z-index:2147483647;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(circle,#fff 0 3px,#fff3cfcc 5px,#f0e5c844 14px,transparent 70%)}
+html.lit *{cursor:none!important}
+html.lit :is(input,textarea,select){cursor:text!important}
+html.lit dialog[open],html.lit dialog[open] *{cursor:auto!important}
+</style>
+<script>
+/* the mouse pointer becomes a small light (mouse only, not touch) */
+(()=>{const l=document.createElement('div');l.className='lamp';l.setAttribute('aria-hidden','true');document.body.append(l);
+const root=document.documentElement;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;root.classList.add('lit');l.style.opacity=1;l.style.translate=e.clientX+'px '+e.clientY+'px'});
+root.addEventListener('pointerleave',()=>l.style.opacity=0);})();
 </script>
 </body></html>
