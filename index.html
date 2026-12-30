@@ -89,7 +89,7 @@ h1{padding-top:16px}
  #work .view{justify-self:start;margin-top:24px}
 }
 #work .view{margin-top:24px}
-.photo{-webkit-mask-image:radial-gradient(ellipse 65% 85% at 50% 35%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 65% 85% at 50% 35%,#000 55%,transparent 100%);filter:saturate(.85) drop-shadow(0 0 30px #C8A96A55)}
+.photo{-webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 35%,#000 75%,transparent 100%);mask-image:radial-gradient(ellipse 85% 100% at 50% 35%,#000 75%,transparent 100%);filter:saturate(.85) drop-shadow(0 0 30px #C8A96A55)}
 .hero h1,.intro{animation:none}
 .rv{opacity:0;translate:-70px 0}
 .rv.r{translate:70px 0}
@@ -453,7 +453,7 @@ const bar=document.body.appendChild(document.createElement('div'));bar.className
 const progress=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
 addEventListener('scroll',progress,{passive:true});progress();
 
-document.addEventListener('click',e=>{const b=e.target.closest('.btn,.ico,.folder,#contact .card div a,.pop a');if(!b||calm)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.btn,.ico,.folder,#contact .card div a,.pop a');if(!b||calm||b.matches('.pop a'))return;
  const r=b.getBoundingClientRect(),dot=document.body.appendChild(document.createElement('span'));dot.className='ripple';
  dot.style.left=(e.clientX||r.left+r.width/2)+'px';dot.style.top=(e.clientY||r.top+r.height/2)+'px';
  dot.animate([{scale:0,opacity:1},{scale:6,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>dot.remove();
@@ -523,7 +523,7 @@ const first=q('header>span,header>.pop,.hero h1 span,.hero .photo,.hero p,.hero 
 const rest=q('section h2,section h3,section p,.row,.folder,#work .view,.facts>div,.tile,#contact .card>div a,#contact label,#contact .btn')
  .filter(e=>(!e.closest('.row')||e.matches('.row'))&&(!e.closest('.tile')||e.matches('.tile'))).filter(e=>!e.closest('#contact,.edu')&&!e.matches('.row,.tile'));
 const list=[...first,...rest].map((el,i)=>({el,i,hero:i<first.length,p:0,dir:1,ph:i*1.7,
- amp:el.matches('label,.btn:not(.go),.pop,.ico')?0:el.matches('.photo')?10:el.matches('h1 span,.folder,.go')?7:el.matches('header>span,.hero p')?5:3}));
+ amp:el.matches('label,.btn:not(.go),.pop,.ico')?0:el.matches('.photo')?10:el.matches('h1 span,.folder,.go')?7:el.matches('header>span,.hero p')?2:1}));
 list.forEach(o=>{if(!o.el.classList.contains('ico'))o.el.classList.add('fl')});
 const top=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
 const left=e=>{let x=0;for(;e;e=e.offsetParent)x+=e.offsetLeft;return x};
@@ -541,11 +541,11 @@ const frame=now=>{const dt=Math.min(now-prev,50);prev=now;
   const wait=o.hero?0:1-clamp((sm+vh-o.y-(o.i%4)*12)/Math.max(40,Math.min(o.h,vh*.25)));
   o.p+=(Math.max(out,wait)-o.p)*k;
   if(o.p<.001)o.p=0;
-  const e=o.p*o.p*(3-2*o.p),x=o.dir*e*innerWidth*.7,st=o.el.style;
+  const e=o.p*o.p*(3-2*o.p),x=o.dir*e*innerWidth*.2,st=o.el.style;
   st.opacity=e?1-e:'';
   st.visibility=o.p>.995?'hidden':'';
   if(o.el.classList.contains('ico')){st.transform=e?`translate3d(${x}px,0,0)`:'';return}
-  let y=Math.sin(t*1.1+o.ph)*o.amp;
+  let y=Math.sin(t*.7+o.ph)*o.amp;
   if(o.el.matches('#contact .card>div a'))y+=o.el.matches(':active')?5:o.el.matches(':hover')?-3:0;
   st.translate=x||y?`${x}px ${y}px`:'';
   if(o.amp>5)st.rotate=Math.sin(t*.7+o.ph)*.8+'deg';
@@ -579,7 +579,7 @@ function draw(){
   /* 1 while still below the screen, 0 once it has risen into reading position */
   const p=clamp((s.getBoundingClientRect().top-h*.45)/(h*.55));
   const focused=s.contains(document.activeElement);
-  s.style.transform=p&&!focused?`perspective(1200px) rotateX(${-p*16*k}deg) translateY(${p*40}px) scale(${1-p*.07*k})`:'';
+  s.style.transform=p&&!focused?`perspective(1200px) rotateX(${-p*6*k}deg) translateY(${p*40}px) scale(${1-p*.07*k})`:'';
  }
  tiles.forEach((t,i)=>{const r=t.getBoundingClientRect(),c=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/h));
   t.style.rotate=`y ${c*(i%2?-10:10)*k}deg`;});
@@ -649,6 +649,9 @@ addEventListener('load',()=>{
    if(!still&&now-moved>2500){px=.5+.4*Math.sin(t*.6);py=.35+.25*Math.cos(t*.45)}
        g.clearRect(0,0,W,H);
     let o=g;
+    /* the solid photo fades in under the dots, so it reads clearly and hides the line behind */
+    const solid=still?1:Math.max(0,Math.min(1,(t-2.2)/1.4));
+    g.globalCompositeOperation='source-over';g.globalAlpha=solid;g.drawImage(source,0,0,W,H);g.globalAlpha=1;
     if(!flown&&t<3.5){
      if(!fly){fly=document.createElement('canvas');fly.setAttribute('aria-hidden','true');
       fly.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.append(fly)}
@@ -663,7 +666,7 @@ addEventListener('load',()=>{
      const tx=p.x+turn*p.z*60+(still?0:Math.sin(t*1.4+p.r*60)*.7),ty=p.y+tilt*p.z*38;
      const x=p.sx+(tx-p.sx)*e,y=p.sy+(ty-p.sy)*e;
      const lit=Math.max(0,1-Math.hypot(x-px*W,y-py*H)/220),shine=Math.max(0,1-Math.abs((x+y)/(W+H)-band)*12);
-     o.globalAlpha=Math.min(1,.28+p.l*.45+lit*.5+shine*.5);o.fillStyle=p.c;
+     o.globalAlpha=Math.min(1,.28+p.l*.45+lit*.5+shine*.5)*(1-.85*solid);o.fillStyle=p.c;
      const q=s*(.4+p.r*p.r*.7+lit*.35+shine*.4);o.beginPath();o.arc(x,y,q/2,0,6.283);o.fill();
     }
 reveal();
@@ -969,7 +972,7 @@ const frame=now=>{const k=1-Math.exp(-Math.min(now-prev,50)/160);prev=now;const 
   return Math.max(clamp((r.top-h*.72)/(h*.28)),clamp((h*.22-r.bottom)/(h*.22)))});
  cards.forEach((c,i)=>{c.p+=(goals[i]-c.p)*k;if(Math.abs(goals[i]-c.p)<.002)c.p=goals[i];else busy=true;
   const e=c.p*c.p*(3-2*c.p);
-  c.el.style.translate=e?`${c.dir*e*Math.min(innerWidth*.4,420)}px 0`:'';c.el.style.opacity=e?1-e*.9:''});
+  c.el.style.translate=e?`${c.dir*e*Math.min(innerWidth*.14,140)}px 0`:'';c.el.style.opacity=e?1-e*.9:''});
  raf=busy?requestAnimationFrame(frame):0};
 const go=()=>{if(!raf){prev=performance.now();raf=requestAnimationFrame(frame)}};
 ['scroll','resize','load','focusin'].forEach(n=>addEventListener(n,go,{passive:true}));go();
@@ -1015,4 +1018,53 @@ const loop=ms=>{draw(ms);requestAnimationFrame(loop)};
 if(!still)requestAnimationFrame(loop);
 })();
 </script>
+<style>
+/* soft text: no letter-by-letter or word wobble on small text, simple fade-up entrances */
+.hero .ch,.hero .wd{animation:none!important;translate:none!important;will-change:auto}
+h2.rv.in,h3.rv.in,label.rv.in,p.rv.in,.row.rv.in,.card.rv.in{animation-name:soft;animation-duration:1.2s}
+@keyframes soft{from{opacity:0;translate:0 16px}}
+</style>
+<script>
+/* small clouds that wander across the sections below the first screen */
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cv=document.body.appendChild(document.createElement('canvas'));cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none';
+const g=cv.getContext('2d');
+/* each cloud gets its own shape: layered noise, billowy top, flat shaded base */
+const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);
+ const a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const fbm=(x,y)=>{let s=0,a=.5;for(let i=0;i<5;i++){s+=a*noise(x,y);x*=2.03;y*=2.03;a*=.5}return s};
+const ease=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+const make=seed=>{const c=document.createElement('canvas'),w=c.width=360,h=c.height=200,x2=c.getContext('2d'),img=x2.createImageData(w,h);
+ const dens=(x,y)=>{const dx=(x/w-.5)/.48,dy=(y/h-.62)/(y/h<.62?.56:.28),shape=1-Math.hypot(dx,dy);
+  return shape<=0?0:ease(.12,.62,shape+(fbm(x/48+seed,y/48+seed)-.5)*1.5)*ease(0,.25,shape)};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const d=dens(x,y);if(!d)continue;
+  const lit=Math.max(0,Math.min(1,.62+(d-dens(x-9,y-16))*.9-(y/h-.5)*.7)),i=(y*w+x)*4;
+  img.data[i]=112+lit*132;img.data[i+1]=116+lit*126;img.data[i+2]=128+lit*108;img.data[i+3]=d*235}
+ x2.putImageData(img,0,0);return c};
+let W,H,prev=0;
+const R=(a,b)=>a+Math.random()*(b-a);
+const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};fit();addEventListener('resize',fit);
+const list=Array.from({length:W<700?4:7},()=>({x:R(0,W),y:R(0,H),w:R(170,340),vx:R(6,18)*(Math.random()<.5?-1:1),ph:R(0,6.28),a:R(.28,.55)}));list.forEach((c,i)=>{c.img=make(i*17.3+R(0,9));c.vx*=c.w/260});
+const tick=t=>{const dt=Math.min(t-prev,50)/1000;prev=t;g.clearRect(0,0,W,H);
+ const show=Math.max(0,Math.min(1,(scrollY-H*.4)/(H*.5)));
+ list.forEach(c=>{c.x+=c.vx*dt;
+  if(c.x>W+20||c.x<-c.w-20){c.x=c.vx>0?-c.w:W;c.y=R(0,H)}
+  g.globalAlpha=c.a*show;g.drawImage(c.img,c.x,c.y+Math.sin(t/6000+c.ph)*10,c.w,c.w*.556)});
+ requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+})();
+</script>
+<style>
+/* Home button: slow soft glow, no bounce or snap */
+.pop .home{animation:breathe 4.5s ease-in-out infinite;transition:scale .5s ease,filter .5s ease}
+.pop .home:hover,.pop .home:focus-visible{scale:1.03;filter:brightness(1.08)}
+.pop .home:active{scale:.98}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 #C8A96A00,0 8px 20px #0005}50%{box-shadow:0 0 18px 5px #C8A96A38,0 8px 20px #0005}}
+.pop b{transition:rotate .6s cubic-bezier(.4,0,.2,1)}
+.pop .more a{transition:opacity .5s ease,translate .6s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1),background .35s ease,color .35s ease}
+@media(prefers-reduced-motion:reduce){.pop .home{animation:none}.pop *{transition:none!important}}
+</style>
 </body></html>
