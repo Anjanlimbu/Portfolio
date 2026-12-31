@@ -298,14 +298,14 @@ header .logo img{display:block;width:134px;height:auto}
 <main class="wrap">
 <div class="hero" id="home">
 <h1><span>CREATIVE</span><img class="photo" src="photo.png" alt="Anjan Limbu" onerror="this.remove()"><span>DESIGNER</span></h1>
-<p class="hi">Hi, I’m Anjan Limbu, a creative designer focused on video editing and visual design.</p>
+<p class="hi">Hi, I’m Anjan Limbu, I edit videos and design graphics and screens.</p>
 <p class="from">From Jhapa,<br>Nepal</p>
-<p class="three"><b>3</b><br>services, from video to interface</p>
+
 <p class="tags">Video Editing &nbsp;|&nbsp; Graphic Design &nbsp;|&nbsp; UI/UX Design</p>
 <a class="btn go" href="#contact">Start a project ↗</a>
 </div>
 <section id="services"><h2>SERVICES</h2>
-<div class="row"><h3>Video Editing</h3><p class="muted">Cuts, pacing, captions, music and color, so your footage holds attention</p></div>
+<div class="row"><h3>Video Editing</h3><p class="muted">Cuts, pacing, captions, music and color, so people keep watching</p></div>
 <div class="row"><h3>Graphic Design</h3><p class="muted">Posters, logos and social media graphics that look like they belong together</p></div>
 <div class="row"><h3>UI/UX Design</h3><p class="muted">Clear, easy-to-use screens for your app or website, from first sketch to final design.</p></div>
 </section>
@@ -313,7 +313,7 @@ header .logo img{display:block;width:134px;height:auto}
 <section id="about" class="two">
 <div><h2>About</h2>
 <p class="lead">I’m Anjan Limbu, a creative designer from Jhapa, Nepal, specialising in video editing, graphic design and UI/UX design.</p>
-<p class="muted">With a background in computer engineering, I combine creative thinking with a structured, technical approach. My goal is to deliver clear, engaging work that communicates your message effectively.</p>
+<p class="muted">I studied computer engineering, so I like things organised and working properly. I want your video or design to be easy to follow and say what you mean.</p>
 <dl class="facts"><div><dt>Based in</dt><dd>Jhapa, Nepal</dd></div><div><dt>Availability</dt><dd>Open to jobs and projects</dd></div><div><dt>Services</dt><dd>Video, graphic and UI/UX design</dd></div></dl></div>
 <div class="edu"><h3>Education</h3>
 <div class="row"><p class="deg">Bachelor’s in Computer Engineering</p><p class="muted">Nepal</p></div>
@@ -334,134 +334,10 @@ header .logo img{display:block;width:134px;height:auto}
 <script>
 const f=document.querySelector('.folder');
 if(f)f.onclick=()=>f.setAttribute('aria-expanded',f.classList.toggle('open'));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-}
-
-const hero=document.querySelector('.hero'),faces='<i></i>'.repeat(6);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const pos=(e,el)=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]};
- let tx=0,ty=0,cx=0,cy=0,raf=0,last=0;
- const step=t=>{const k=1-Math.exp(-(last?t-last:16)/140);last=t;cx+=(tx-cx)*k;cy+=(ty-cy)*k;
-  hero.style.setProperty('--x',cx);hero.style.setProperty('--y',cy);
-  if(Math.abs(tx-cx)+Math.abs(ty-cy)>.001)raf=requestAnimationFrame(step);else{raf=0;last=0}};
- const aim=(x,y)=>{tx=x;ty=y;if(!raf)raf=requestAnimationFrame(step)};
- hero.addEventListener('pointermove',e=>aim(...pos(e,hero)));
- hero.addEventListener('pointerleave',()=>aim(0,0));
- document.querySelectorAll('.row').forEach(el=>{el.classList.add('tilt');const k=el.classList.contains('card')?6:8;
-  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const[x,y]=pos(e,el);el.style.transform=`perspective(1000px) rotateX(${-y*k}deg) rotateY(${x*k}deg)`});
-  el.addEventListener('pointerleave',()=>el.style.transform='')});
-}
-
-if(matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches){
- const glow=document.body.appendChild(Object.assign(document.createElement('div'),{className:'glow'}));
- addEventListener('pointermove',e=>{glow.style.opacity=1;glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
-  document.body.style.backgroundPosition=`${(e.clientX/innerWidth-.5)*40}px ${(e.clientY/innerHeight-.5)*40}px,0 0,0 0`});
- document.documentElement.addEventListener('pointerleave',()=>glow.style.opacity=0);
- document.querySelectorAll('.btn').forEach(b=>{
-  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
-  b.addEventListener('pointerleave',()=>b.style.transform='')});
-}
-
-const words=document.querySelectorAll('h1 span');
-const paint=e=>words.forEach(w=>{const r=w.getBoundingClientRect();w.style.setProperty('--mx',e.clientX-r.left+'px');w.style.setProperty('--my',e.clientY-r.top+'px')});
-const unpaint=()=>words.forEach(w=>w.style.setProperty('--mx','-999px'));
-addEventListener('pointermove',paint);addEventListener('pointerdown',paint);
-document.documentElement.addEventListener('pointerleave',unpaint);
-
-const icons=[
-['Video editing',81,13,'<path d="M3 9h18v11H3zM3 9l1-4 17-1v5M8 5l3 4M14 4.500l3 4"/>'],
-['Trimming clips',92,31,'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8 20 18M8.500 16 20 6"/>'],
-['Motion graphics',75,60,'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>'],
-['Graphic design',21,31,'<path d="M12 3a9 9 0 1 0 0 18c3 0 0-4 3-5s6 1 6-4c0-5-4-9-9-9zM7.500 11h.01M10 7h.01M15 7.500h.01"/>'],
-['Logo design',19,68,'<path d="M12 3l7 11-4 6H9l-4-6zM12 3v9"/><circle cx="12" cy="13" r="1.500"/>'],
-['UI/UX design',88,66,'<path d="M3 4h18v16H3zM3 9h18M9 9v11"/>'],
-['Flyers and posters',29,79,'<path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.500"/>'],
-['Website design',94,60,'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>']];
-const box=document.createElement('div');box.className='icons';
-box.innerHTML=icons.map(([n,l,p,d],i)=>`<button type="button" class="ico" aria-label="${n}" style="--l:${l}%;--p:${p}%;--t:-${i*.7}s"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></button>`).join('');
-hero.appendChild(box);
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const items=[...box.children].map(el=>({el,x:0,y:0,px:0,py:0,drag:null}));
-const draw=(o,x=0,y=0)=>o.el.style.translate=`${o.x+x}px ${o.y+y}px`;
-const move=(o,x,y)=>{o.px=x;o.py=y;if(calm)draw(o)};
-const rnd=(a,b)=>a+Math.random()*(b-a);
-items.forEach(o=>Object.assign(o,{sx:0,sy:0,t:0,f:[0,1,2,3].map(()=>rnd(.25,.7)),q:[0,1,2,3].map(()=>rnd(0,6.28))}));
-let then=0;
-const wander=now=>{const dt=Math.min((now-then)/1000,.05);then=now;
- const A=innerWidth<900?8:30,k=1-Math.exp(-dt*7);
- items.forEach(o=>{if(!o.drag&&!o.el.matches(':hover,:focus-visible'))o.t+=dt;
-  const w=(a,b)=>A*(.65*(Math.sin(o.t*o.f[a]+o.q[a])-Math.sin(o.q[a]))+.35*(Math.sin(o.t*o.f[b]*1.9+o.q[b])-Math.sin(o.q[b])));
-  o.sx+=(o.px-o.sx)*k;o.sy+=(o.py-o.sy)*k;draw(o,o.sx+w(0,1),o.sy+w(2,3))});
- requestAnimationFrame(wander)};
-if(!calm)requestAnimationFrame(wander);
-items.forEach(o=>{const el=o.el;
- el.addEventListener('pointerdown',e=>{o.x+=o.sx;o.y+=o.sy;o.sx=o.sy=o.px=o.py=0;o.drag=[e.clientX-o.x,e.clientY-o.y];el.classList.add('drag');el.setPointerCapture(e.pointerId)});
- el.addEventListener('pointermove',e=>{if(!o.drag)return;o.x=e.clientX-o.drag[0];o.y=e.clientY-o.drag[1];if(calm)draw(o)});
- const end=()=>{o.drag=null;el.classList.remove('drag')};
- el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
- el.addEventListener('click',()=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')});
- el.addEventListener('animationend',()=>el.classList.remove('pop'));
-});
-if(!calm)addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;items.forEach(o=>{if(o.drag)return;
- const r=o.el.getBoundingClientRect(),dx=r.left+r.width/2-o.sx-e.clientX,dy=r.top+r.height/2-o.sy-e.clientY,d=Math.hypot(dx,dy)||1,
- f=d<170?Math.sin(Math.PI*d/170)*28:0;move(o,dx/d*f,dy/d*f)})});
-
 const img=document.querySelector('img.photo');
 if(img){const box=document.createElement('div');box.className='photo';img.replaceWith(box);img.className='';
  const tint=img.cloneNode();tint.className='tint';tint.alt='';tint.removeAttribute('onerror');box.append(img,tint);
  img.onerror=()=>box.remove();if(img.complete&&!img.naturalWidth)box.remove()}
-const pic=document.querySelector('.photo');
-if(pic&&!calm){
- const now={x:0,y:0,h:0},to={x:0,y:0,h:0};let raf=0,last=0;
- const frame=t=>{const k=1-Math.exp(-Math.min(t-last,50)/130);last=t;let gap=0;
-  for(const p in now){now[p]+=(to[p]-now[p])*k;gap+=Math.abs(to[p]-now[p])}
-  const{x,y,h}=now;
-  pic.style.transform=`perspective(900px) rotateY(${x*26}deg) rotateX(${-y*18}deg) scale(${1+h*.06})`;
-  pic.style.setProperty('--px',(x+.5)*pic.offsetWidth+'px');pic.style.setProperty('--py',(y+.5)*pic.offsetHeight+'px');
-  pic.style.setProperty('--on',h);
-  raf=gap>.002?requestAnimationFrame(frame):0};
- const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
- const rest=()=>{to.x=to.y=to.h=0;go()};
- const aim=e=>{const o=pic.offsetParent;if(!o)return;const r=o.getBoundingClientRect(),
-  x=(e.clientX-r.left-pic.offsetLeft)/pic.offsetWidth-.5,y=(e.clientY-r.top-pic.offsetTop)/pic.offsetHeight-.5;
-  if(Math.abs(x)>.5||Math.abs(y)>.5)return rest();
-  if(!to.h&&now.h<.01){now.x=x;now.y=y}
-  to.x=x;to.y=y;to.h=1;go()};
- addEventListener('pointermove',aim);addEventListener('pointerdown',aim);
- addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')rest()});addEventListener('pointercancel',rest);
- document.documentElement.addEventListener('pointerleave',rest);
-}
-
-
-if(!calm){
- const cv=document.body.appendChild(document.createElement('canvas'));cv.className='smoke';cv.setAttribute('aria-hidden','true');
- const g=cv.getContext('2d'),puff=document.createElement('canvas'),pg=puff.getContext('2d');puff.width=puff.height=128;
- for(let i=0;i<40;i++){const a=Math.random()*6.28,d=Math.random()*36,x=64+Math.cos(a)*d,y=64+Math.sin(a)*d,r=10+Math.random()*18;
-  const f=pg.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'rgba(242,240,234,.13)');f.addColorStop(1,'rgba(242,240,234,0)');pg.fillStyle=f;pg.fillRect(0,0,128,128)}
- const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
- let list=[],on=0,lx=null,ly=0,prev=0;
- const tick=t=>{const dt=Math.min((t-prev)/1000,.05);prev=t;g.clearRect(0,0,cv.width,cv.height);
-  list=list.filter(p=>(p.age+=dt)<p.life);
-  list.forEach(p=>{const k=p.age/p.life,size=18+52*k;p.vx+=(Math.random()-.5)*140*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.spin*dt;
-   g.save();g.globalAlpha=Math.min(1,k*6)*Math.pow(1-k,1.6)*.75;g.translate(p.x,p.y);g.rotate(p.a);g.drawImage(puff,-size/2,-size/2,size,size);g.restore()});
-  on=list.length?requestAnimationFrame(tick):0};
- addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;if(lx===null){lx=x;ly=y}
-  const n=Math.min(Math.ceil(Math.hypot(x-lx,y-ly)/16),4);
-  for(let i=1;i<=n;i++)list.push({x:lx+(x-lx)*i/n,y:ly+(y-ly)*i/n,vx:Math.random()*30-15,vy:-15-Math.random()*30,a:Math.random()*6.28,spin:Math.random()-.5,age:0,life:.45+Math.random()*.35});
-  lx=x;ly=y;list=list.slice(-50);if(!on){prev=performance.now();on=requestAnimationFrame(tick)}});
- addEventListener('pointerup',()=>lx=null);addEventListener('pointercancel',()=>lx=null);
-}
-
-const bar=document.body.appendChild(document.createElement('div'));bar.className='bar-top';
-const progress=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
-addEventListener('scroll',progress,{passive:true});progress();
-
-document.addEventListener('click',e=>{const b=e.target.closest('.btn,.ico,.folder,#contact .card div a,.pop a');if(!b||calm||b.matches('.pop a'))return;
- const r=b.getBoundingClientRect(),dot=document.body.appendChild(document.createElement('span'));dot.className='ripple';
- dot.style.left=(e.clientX||r.left+r.width/2)+'px';dot.style.top=(e.clientY||r.top+r.height/2)+'px';
- dot.animate([{scale:0,opacity:1},{scale:6,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>dot.remove();
- b.animate([{scale:1},{scale:.92},{scale:1.05},{scale:1}],{duration:450,easing:'ease-out'})});
-
 const form=document.getElementById('form'),send=form.querySelector('.btn');
 const modal=document.body.appendChild(document.createElement('dialog'));
 const popup=(ok,title,text)=>{modal.className=ok?'':'bad';
@@ -483,114 +359,9 @@ home.addEventListener('click',e=>{if(matchMedia('(hover: none)').matches&&!pop.c
 pop.querySelector('.more').addEventListener('click',()=>{openMenu(false);document.activeElement.blur()});
 document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)){openMenu(false);if(pop.contains(document.activeElement))document.activeElement.blur()}});
 </script>
-<script>
-/* flowing clouds */
-(()=>{
-const cv=document.createElement('canvas');cv.className='clouds';cv.setAttribute('aria-hidden','true');
-const gl=cv.getContext('webgl');if(!gl)return;document.body.prepend(cv);
-const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
-const pr=gl.createProgram();
-gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec2 r;uniform float t;
-float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+19.19);return fract((p.x+p.y)*p.x);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
-void main(){vec2 p=gl_FragCoord.xy/min(r.x,r.y)*2.2;
-vec2 q=p+vec2(t*.045,0.);
-vec2 w=vec2(fbm(q+t*.012),fbm(q+4.7-t*.01));
-float d=fbm(q+w*1.3);
-float c=smoothstep(.42,.82,d);
-float lit=clamp((d-fbm(q+w*1.3+vec2(-.12,.16)))*3.+.5,0.,1.);
-vec3 col=mix(vec3(.36,.37,.41),vec3(.95,.94,.92),lit);
-float a=c*.6;gl_FragColor=vec4(col*a,a);}`));
-gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return cv.remove();gl.useProgram(pr);
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const R=gl.getUniformLocation(pr,'r'),T=gl.getUniformLocation(pr,'t');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const draw=ms=>{gl.uniform1f(T,ms/1000+20);gl.drawArrays(gl.TRIANGLES,0,3)};
-const fit=()=>{const hero=document.querySelector('.hero'),H=Math.min(Math.max(innerHeight,hero.offsetTop+hero.offsetHeight),1600);
- cv.style.height=H+'px';cv.width=Math.round(cv.clientWidth*.4);cv.height=Math.round(H*.4);
- gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(R,cv.width,cv.height);draw(performance.now())};
-fit();addEventListener('resize',fit);addEventListener('load',fit);
-let shown=0;const loop=ms=>{if(scrollY<cv.offsetHeight&&ms-shown>32){shown=ms;draw(ms)}requestAnimationFrame(loop)};
-if(!still)requestAnimationFrame(loop);
-})();
 
-/* slide out / slide back on scroll */
-(()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const q=s=>[...document.querySelectorAll(s)];
-const first=q('header>span,header>.pop,.hero h1 span,.hero .photo,.hero p,.hero .go,.hero .ico');
-const rest=q('section h2,section h3,section p,.row,.folder,#work .view,.facts>div,.tile,#contact .card>div a,#contact label,#contact .btn')
- .filter(e=>(!e.closest('.row')||e.matches('.row'))&&(!e.closest('.tile')||e.matches('.tile'))).filter(e=>!e.closest('#contact,.edu')&&!e.matches('.row,.tile'));
-const list=[...first,...rest].map((el,i)=>({el,i,hero:i<first.length,p:0,dir:1,ph:i*1.7,
- amp:el.matches('label,.btn:not(.go),.pop,.ico')?0:el.matches('.photo')?10:el.matches('h1 span,.folder,.go')?7:el.matches('header>span,.hero p')?2:1}));
-list.forEach(o=>{if(!o.el.classList.contains('ico'))o.el.classList.add('fl')});
-const top=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
-const left=e=>{let x=0;for(;e;e=e.offsetParent)x+=e.offsetLeft;return x};
-const measure=()=>list.forEach(o=>{o.y=top(o.el);o.h=o.el.offsetHeight||40;
- const off=left(o.el)+o.el.offsetWidth/2-innerWidth/2;
- o.dir=Math.abs(off)>innerWidth*.08?Math.sign(off):o.i%2?1:-1});
-const clamp=v=>Math.max(0,Math.min(1,v));
-let prev=0,sm=scrollY;
-const frame=now=>{const dt=Math.min(now-prev,50);prev=now;
- const k=1-Math.exp(-dt/130),vh=innerHeight,t=now/1000;
- sm+=(scrollY-sm)*k;if(Math.abs(scrollY-sm)<.5)sm=scrollY;
- list.forEach(o=>{
-  const start=o.hero?10+o.i*vh*.035:o.y+o.h-vh*.3+(o.i%4)*30;
-  const out=clamp((sm-start)/(vh*.3));
-  const wait=o.hero?0:1-clamp((sm+vh-o.y-(o.i%4)*12)/Math.max(40,Math.min(o.h,vh*.25)));
-  o.p+=(Math.max(out,wait)-o.p)*k;
-  if(o.p<.001)o.p=0;
-  const e=o.p*o.p*(3-2*o.p),x=o.dir*e*innerWidth*.2,st=o.el.style;
-  st.opacity=e?1-e:'';
-  st.visibility=o.p>.995?'hidden':'';
-  if(o.el.classList.contains('ico')){st.transform=e?`translate3d(${x}px,0,0)`:'';return}
-  let y=Math.sin(t*.7+o.ph)*o.amp;
-  if(o.el.matches('#contact .card>div a'))y+=o.el.matches(':active')?5:o.el.matches(':hover')?-3:0;
-  st.translate=x||y?`${x}px ${y}px`:'';
-  if(o.amp>5)st.rotate=Math.sin(t*.7+o.ph)*.8+'deg';
- });
- requestAnimationFrame(frame)};
-const go=()=>{};
-const again=()=>{measure();go()};
-addEventListener('resize',again);addEventListener('load',again);
-again();requestAnimationFrame(frame);
-})();
-</script>
-<style>
-/* scroll 3D */
-html{overflow-x:clip}
-main>section,.hero{transform-origin:50% 0;backface-visibility:hidden}
-@media(prefers-reduced-motion:reduce){main>section,.hero,.tile{transform:none!important;rotate:none!important;opacity:1!important}}
-</style>
-<script>
-(()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const hero=document.querySelector('.hero'),secs=[...document.querySelectorAll('main>section')],tiles=[...document.querySelectorAll('.tile')];
-const clamp=v=>Math.max(0,Math.min(1,v));
-let wait=false;
-function draw(){
- wait=false;
- const h=innerHeight,small=innerWidth<700,k=small?.5:1;
- if(hero){const p=clamp(scrollY/(hero.offsetHeight||h));
-  hero.style.transform=p?`perspective(1200px) translateY(${p*60*k}px) rotateX(${p*14*k}deg) scale(${1-p*.1*k})`:'';
-  hero.style.opacity=1-p*.5;}
- for(const s of secs){
-  /* 1 while still below the screen, 0 once it has risen into reading position */
-  const p=clamp((s.getBoundingClientRect().top-h*.45)/(h*.55));
-  const focused=s.contains(document.activeElement);
-  s.style.transform=p&&!focused?`perspective(1200px) rotateX(${-p*6*k}deg) translateY(${p*40}px) scale(${1-p*.07*k})`:'';
- }
- tiles.forEach((t,i)=>{const r=t.getBoundingClientRect(),c=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/h));
-  t.style.rotate=`y ${c*(i%2?-10:10)*k}deg`;});
-}
-const ask=()=>{if(!wait){wait=true;requestAnimationFrame(draw)}};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('focusin',ask);draw();
-})();
-</script>
+
+
 <style>.photo.dots{filter:none!important;aspect-ratio:var(--ar,1)}.photo.dots>*:not(canvas){opacity:0}.photo.dots canvas{position:absolute;inset:0;width:100%;height:100%}</style>
 <style>.photo.forming img{opacity:0!important}</style>
 <script>
@@ -758,14 +529,7 @@ try{
 @media(max-width:700px){#contact .card>div,#contact form{transform:none}#contact form{padding:12px}}
 @media(prefers-reduced-motion:reduce){#contact .card,#contact .card>div,#contact form{transform:none}}
 </style>
-<script>
-(()=>{const c=document.querySelector('#contact .card');
-if(!c||!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches)return;
-const set=(x,y)=>{c.style.setProperty('--rx',x);c.style.setProperty('--ry',y)};
-c.parentElement.addEventListener('pointermove',e=>{const r=c.parentElement.getBoundingClientRect();
- set((.5-(e.clientY-r.top)/r.height)*7+'deg',((e.clientX-r.left)/r.width-.5)*9+'deg')});
-c.parentElement.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')});})();
-</script>
+
 <style>
 .tile.motion{grid-column:1/-1;padding:20px;rotate:none!important}
 .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -779,114 +543,16 @@ const reels=[...document.querySelectorAll('.reels video')];
 reels.forEach(v=>{v.muted=true;v.addEventListener('volumechange',()=>{if(!v.muted)reels.forEach(o=>{if(o!==v)o.muted=true})})});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)reels.forEach(v=>{v.autoplay=false;v.pause()});
 </script>
-<style>.line3d{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}</style>
-<script>
-/* one 3D line that travels with scroll */
-(()=>{
-const cv=document.body.appendChild(document.createElement('canvas'));cv.className='line3d';cv.setAttribute('aria-hidden','true');
-const g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,head=0,prev=0,raf=0;
-const at=y=>{const a=y*.0045,z=Math.cos(a),f=1+z*.22; /* z: -1 far, 1 near */
- return{x:W/2+Math.sin(a)*W*.4*f,y,z,w:(W<700?6:11)*(1+z*.55)}};
-const paint=()=>{
- g.clearRect(0,0,W,H);g.lineCap='round';
- const sy=scrollY,end=Math.min(H+40,head-sy);
- const pts=[];for(let v=-40;v<end;v+=3){const q=at(v+sy);q.y=v;pts.push(q)}
- if(end>-40){const q=at(end+sy);q.y=end;pts.push(q)}
- if(pts.length<2)return;
- /* soft shadow: a single path drawn off screen, only its blur lands on screen */
- const D=cv.width/W,far=W*2;g.save();g.shadowColor='rgba(0,10,12,.55)';g.shadowBlur=28*D;g.shadowOffsetX=(far+14)*D;g.shadowOffsetY=20*D;
- g.strokeStyle='#000';g.lineJoin='round';g.lineWidth=W<700?6:11;g.beginPath();pts.forEach(q=>g.lineTo(q.x-far,q.y));g.stroke();g.restore();
- /* body and highlight: one filled shape each, so the edges stay smooth */
- for(const[off,k,color]of[[0,1,z=>`hsl(40 46% ${34+z*16}%)`],[-.18,.3,z=>`hsl(40 55% ${70+z*14}%)`]]){
-  const L=[],R=[],fill=g.createLinearGradient(0,pts[0].y,0,pts[pts.length-1].y),span=pts[pts.length-1].y-pts[0].y;
-  pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1,
-   nx=-dy/n*p.w*k/2,ny=dx/n*p.w*k/2,x=p.x+off*p.w,y=p.y+off*p.w;
-   L.push([x+nx,y+ny]);R.push([x-nx,y-ny]);
-   if(i%8===0||i===pts.length-1)fill.addColorStop(Math.max(0,Math.min(1,(p.y-pts[0].y)/span)),color(p.z))});
-  g.fillStyle=fill;g.beginPath();L.concat(R.reverse()).forEach(q=>g.lineTo(q[0],q[1]));g.closePath();g.fill()}
- /* head: a rounded end the same width as the line, with a soft glow */
- const t=pts[pts.length-1],r=t.w/2,halo=g.createRadialGradient(t.x,t.y,0,t.x,t.y,r*4.5);
- halo.addColorStop(0,'rgba(219,192,138,.55)');halo.addColorStop(.35,'rgba(200,169,106,.22)');halo.addColorStop(1,'rgba(200,169,106,0)');
- g.fillStyle=halo;g.beginPath();g.arc(t.x,t.y,r*4.5,0,6.284);g.fill();
- const f=g.createRadialGradient(t.x,t.y,0,t.x,t.y,r);f.addColorStop(0,'#F2F0EA');f.addColorStop(1,'#DBC08A');
- g.fillStyle=f;g.beginPath();g.arc(t.x,t.y,r,0,6.284);g.fill();
-};
-const frame=now=>{const goal=scrollY+innerHeight*.65,k=still?1:1-Math.exp(-Math.min(now-prev,50)/220);prev=now;
- head+=(goal-head)*k;if(Math.abs(goal-head)<.5)head=goal;paint();
- raf=head!==goal?requestAnimationFrame(frame):0};
-const go=()=>{if(!raf){prev=performance.now();raf=requestAnimationFrame(frame)}};
-const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);paint();go()};
-addEventListener('scroll',go,{passive:true});addEventListener('resize',fit);fit();
-})();
-</script>
-<style>
-h1 span{background:none!important}
-h1 b{display:inline-block;font-weight:inherit;background:radial-gradient(circle 190px at var(--lx,-999px) var(--ly,-999px),#ff8a5c 0 25%,var(--accent-hover) 55%,transparent 100%) var(--base);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .02em;margin:0 -.02em;animation:floaty 3s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.25s)}
-h1 b:nth-child(odd){--y:-.07em}
-h1 b:nth-child(even){--y:.07em;animation-direction:alternate-reverse}
-@keyframes floaty{from{translate:0 var(--y)}to{translate:0 calc(var(--y)*-1)}}
-@media(prefers-reduced-motion:reduce){h1 b{animation:none;translate:0 var(--y)}}
-</style>
-<script>
-(()=>{const h=document.querySelector('.hero h1');if(!h)return;
-h.setAttribute('aria-label','Creative designer');
-let n=0;h.querySelectorAll('span').forEach(w=>{w.setAttribute('aria-hidden','true');w.innerHTML=[...w.textContent].map(c=>`<b style="--n:${n++}">${c}</b>`).join('')});
-const L=[...h.querySelectorAll('b')];
-const paint=e=>L.forEach(b=>{const r=b.getBoundingClientRect();b.style.setProperty('--lx',e.clientX-r.left+'px');b.style.setProperty('--ly',e.clientY-r.top+'px')});
-addEventListener('pointermove',paint);addEventListener('pointerdown',paint);
-document.documentElement.addEventListener('pointerleave',()=>L.forEach(b=>b.style.setProperty('--lx','-999px')));})();
-</script>
-<style>
-.wd{display:inline-block;white-space:nowrap}
-.ch{display:inline-block;font-style:normal;animation:drift var(--t) ease-in-out var(--d) infinite alternate}
-@keyframes drift{from{translate:0 -.11em}to{translate:0 .11em}}
-h1 b{animation:drift2 var(--t,3s) ease-in-out var(--d,0s) infinite alternate!important}
-@keyframes drift2{from{translate:0 -.07em;rotate:-2deg}to{translate:0 .07em;rotate:2deg}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.ch,h1 b{animation:none!important}}
-</style>
-<script>
-(()=>{
-const vary=(e,a,b)=>{const t=a+Math.random()*(b-a);e.style.setProperty('--t',t+'s');e.style.setProperty('--d',-Math.random()*t*2+'s')};
-document.querySelectorAll('.hero h1 b').forEach(e=>vary(e,2.2,4));
-document.querySelectorAll('.hero p,.hero .go').forEach(el=>{
- const label=el.innerText.replace(/\s+/g,' ').trim();
- const nodes=[],walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
- while(walk.nextNode())nodes.push(walk.currentNode);
- nodes.forEach(n=>{const out=document.createDocumentFragment();
-  n.textContent.split(/([ \t\n\u00a0]+)/).forEach(part=>{if(!part)return;
-   if(!part.trim()){out.append(part);return}
-   const w=document.createElement('span');w.className='wd';w.setAttribute('aria-hidden','true');
-   for(const c of part){const i=document.createElement('i');i.className='ch';i.textContent=c;vary(i,1.6,3.2);w.append(i)}
-   out.append(w)});
-  n.replaceWith(out)});
- el.append(Object.assign(document.createElement('span'),{className:'sr',textContent:label}));
-});
-})();
-</script>
-<style>
-.wd{animation:wordf var(--t,4s) ease-in-out var(--d,0s) infinite alternate}
-@keyframes wordf{from{translate:0 -.18em}to{translate:0 .18em}}
-/* headline words use margin, so scroll and mouse movement keep working */
-.hero h1 span{animation:wordh 4.2s ease-in-out infinite alternate}
-.hero h1 span:last-child{animation-duration:5s;animation-delay:-2.5s}
-@keyframes wordh{from{margin-top:-.07em;margin-bottom:.07em}to{margin-top:.07em;margin-bottom:-.07em}}
-@media(prefers-reduced-motion:reduce){.wd,.hero h1 span{animation:none!important}}
-</style>
-<script>
-document.querySelectorAll('.hero .wd').forEach(w=>{const t=3+Math.random()*2;w.style.setProperty('--t',t+'s');w.style.setProperty('--d',-Math.random()*t*2+'s')});
-</script>
-<style>
-.reels video{filter:blur(12px);clip-path:inset(0 round 14px);transition:filter .5s ease}
-.reels video:hover,.reels video:focus-visible,.reels video.clear{filter:blur(0)}
-@media(prefers-reduced-motion:reduce){.reels video{transition:none}}
-</style>
-<script>
-/* touch screens have no mouse: tap a video to clear it, tap elsewhere to blur it */
-addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;
- document.querySelectorAll('.reels video').forEach(v=>v.classList.toggle('clear',v===e.target))});
-</script>
+
+
+
+
+
+
+
+
+
+
 <style>
 /* stacked 3D deck */
 .reels{--w:min(190px,29vw);display:block;position:relative;width:calc(var(--w)*2.65);height:calc(var(--w)*1.78 + 90px);margin:16px auto 0;perspective:1100px;transform-style:preserve-3d}
@@ -898,19 +564,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;
 .reels figure:hover figcaption,.reels figure:focus-within figcaption,.reels figure:has(.clear) figcaption{opacity:1}
 @media(prefers-reduced-motion:reduce){.reels figure{transition:none}}
 </style>
-<style>
-/* smoother: move with transforms only, no layout or filter work per frame */
-.hero h1 span{animation:none!important;filter:none!important}
-.hero h1 span b{transform:translateY(0);animation:drift2 var(--t,3s) ease-in-out var(--d,0s) infinite alternate,wave 4.6s ease-in-out infinite alternate!important}
-.hero h1 span:last-child b{animation-delay:var(--d,0s),-2.3s!important}
-@keyframes wave{from{transform:translateY(-.06em)}to{transform:translateY(.06em)}}
-.hero .ch,.hero .wd,.hero h1 b,.reels figure{will-change:transform,translate}
-.reels figure{transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.reels video{filter:blur(8px);transition:filter .7s ease}
-.reels video:hover,.reels video.clear,.reels figure:hover video,.reels figure:focus-within video{filter:blur(0)}
-.reels figcaption{transition:opacity .5s ease}
-@media(prefers-reduced-motion:reduce){.hero h1 span b{animation:none!important}.reels figure{transition:none}}
-</style>
+
 <style>
 /* flat layers so z-index decides what is in front (3D depth was overriding it) */
 .reels{transform-style:flat}
@@ -999,75 +653,12 @@ d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='
 .shots figure:hover div,.shots figure:focus-visible div{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.shots div{animation:none}}
 </style>
-<script>
-document.querySelectorAll('.shots div').forEach(el=>{
- const r=(n,u)=>(Math.random()*2*n-n).toFixed(1)+u,set=(k,v)=>el.style.setProperty(k,v),t=6+Math.random()*4;
- for(const i of [1,2,3]){set('--x'+i,r(10,'px'));set('--y'+i,r(12,'px'))}
- set('--r1',r(2.5,'deg'));set('--r2',r(2.5,'deg'));set('--t',t+'s');set('--d',-Math.random()*t+'s')});
-</script>
-<script>
-/* cards slide in from alternating sides, and out again, in both scroll directions */
-(()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const cards=[...document.querySelectorAll('#services .row,.tile,.shots figure,#about .edu,#contact .card')].map((el,i)=>({el,dir:i%2?1:-1,p:0}));
-const clamp=v=>Math.max(0,Math.min(1,v));let raf=0,prev=0;
-const frame=now=>{const k=1-Math.exp(-Math.min(now-prev,50)/160);prev=now;const h=innerHeight;let busy=false;
- const goals=cards.map(c=>{if(c.el.contains(document.activeElement))return 0;const r=c.el.getBoundingClientRect();
-  return Math.max(clamp((r.top-h*.72)/(h*.28)),clamp((h*.22-r.bottom)/(h*.22)))});
- cards.forEach((c,i)=>{c.p+=(goals[i]-c.p)*k;if(Math.abs(goals[i]-c.p)<.002)c.p=goals[i];else busy=true;
-  const e=c.p*c.p*(3-2*c.p);
-  c.el.style.translate=e?`${c.dir*e*Math.min(innerWidth*.14,140)}px 0`:'';c.el.style.opacity=e?1-e*.9:''});
- raf=busy?requestAnimationFrame(frame):0};
-const go=()=>{if(!raf){prev=performance.now();raf=requestAnimationFrame(frame)}};
-['scroll','resize','load','focusin'].forEach(n=>addEventListener(n,go,{passive:true}));go();
-})();
-</script>
-<style>
-.lamp{position:fixed;left:0;top:0;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;pointer-events:none;z-index:2147483647;opacity:0;mix-blend-mode:screen;
- background:radial-gradient(circle,#fff 0 3px,#fff3cfcc 5px,#f0e5c844 14px,transparent 70%)}
-html.lit *{cursor:none!important}
-html.lit :is(input,textarea,select){cursor:text!important}
-html.lit dialog[open],html.lit dialog[open] *{cursor:auto!important}
-html.peek .lamp{scale:.35}
-</style>
-<script>
-/* the mouse pointer becomes a small light (mouse only, not touch) */
-(()=>{const l=document.createElement('div');l.className='lamp';l.setAttribute('aria-hidden','true');document.body.append(l);
-const root=document.documentElement;
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;root.classList.add('lit');l.style.opacity=1;l.style.translate=e.clientX+'px '+e.clientY+'px'});
-root.addEventListener('pointerleave',()=>l.style.opacity=0);})();
-</script>
-<script>
-/* stars behind every section, each glowing and fading at its own pace */
-(()=>{
-const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
-cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none';
-document.body.prepend(cv);
-const g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const halo=document.createElement('canvas'),h=halo.getContext('2d');halo.width=halo.height=64;
-const f=h.createRadialGradient(32,32,0,32,32,32);f.addColorStop(0,'rgba(219,192,138,.7)');f.addColorStop(.3,'rgba(200,169,106,.2)');f.addColorStop(1,'rgba(200,169,106,0)');
-h.fillStyle=f;h.fillRect(0,0,64,64);
-let W,H,stars=[];
-const draw=ms=>{g.clearRect(0,0,W,H);stars.forEach(s=>{
- const a=still?.7:.5-.5*Math.cos(ms/1000*s.v+s.p),glow=s.r*(s.big?16:10),{x,y}=s;
- g.globalAlpha=a*.8;g.drawImage(halo,x-glow/2,y-glow/2,glow,glow);
- g.globalAlpha=.1+.9*a;g.fillStyle=s.c;g.beginPath();
- if(s.big){const r=s.r*4;g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r)}
- else g.arc(x,y,s.r,0,6.284);
- g.fill()})};
-const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
- stars=Array.from({length:Math.min(130,W*H/7000|0)},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.2,big:i%9===0,c:i%3?'#F2F0EA':'#DBC08A',v:.6+Math.random()*1.2,p:Math.random()*6.28}));draw(0)};
-fit();addEventListener('resize',fit);
-const loop=ms=>{draw(ms);requestAnimationFrame(loop)};
-if(!still)requestAnimationFrame(loop);
-})();
-</script>
-<style>
-/* soft text: no letter-by-letter or word wobble on small text, simple fade-up entrances */
-.hero .ch,.hero .wd{animation:none!important;translate:none!important;will-change:auto}
-h2.rv.in,h3.rv.in,label.rv.in,p.rv.in,.row.rv.in,.card.rv.in{animation-name:soft;animation-duration:1.2s}
-@keyframes soft{from{opacity:0;translate:0 16px}}
-</style>
+
+
+
+
+
+
 
 <style>
 /* Home button: slow soft glow, no bounce or snap */
@@ -1155,5 +746,13 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #contact .card div a{justify-content:center}
 #contact form{text-align:left}
 #contact form .btn{justify-self:center}
+</style>
+<style>
+/* calmer, plainer finish */
+body{background:var(--bg)!important}
+h1 span{text-shadow:none}
+.pop .home{animation:none}
+.shots div{animation:none}
+.folder{transform:none;box-shadow:none}
 </style>
 </body></html>
