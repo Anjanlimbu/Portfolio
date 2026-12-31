@@ -1144,4 +1144,13 @@ addEventListener('pointercancel',hide);addEventListener('scroll',hide,{passive:t
 document.documentElement.addEventListener('pointerleave',hide);
 })();
 </script>
+<style>
+/* centred contact section, with more room at the bottom of the page */
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#contact .card{display:flex;flex-direction:column;align-items:center;gap:24px;max-width:640px;margin-inline:auto;text-align:center}
+#contact .card>div,#contact form{width:100%;max-width:520px}
+#contact .card div a{justify-content:center}
+#contact form{text-align:left}
+#contact form .btn{justify-self:center}
+</style>
 </body></html>
