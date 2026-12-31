@@ -372,8 +372,8 @@ const icons=[
 ['Graphic design',21,31,'<path d="M12 3a9 9 0 1 0 0 18c3 0 0-4 3-5s6 1 6-4c0-5-4-9-9-9zM7.500 11h.01M10 7h.01M15 7.500h.01"/>'],
 ['Logo design',19,68,'<path d="M12 3l7 11-4 6H9l-4-6zM12 3v9"/><circle cx="12" cy="13" r="1.500"/>'],
 ['UI/UX design',88,66,'<path d="M3 4h18v16H3zM3 9h18M9 9v11"/>'],
-['Flyers and posters',29,86,'<path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.500"/>'],
-['Website design',94,88,'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>']];
+['Flyers and posters',29,79,'<path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.500"/>'],
+['Website design',94,60,'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>']];
 const box=document.createElement('div');box.className='icons';
 box.innerHTML=icons.map(([n,l,p,d],i)=>`<button type="button" class="ico" aria-label="${n}" style="--l:${l}%;--p:${p}%;--t:-${i*.7}s"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></button>`).join('');
 hero.appendChild(box);
@@ -606,11 +606,11 @@ const start=()=>{
  cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:50;pointer-events:none';
  const g=cv.getContext('2d');let t0=0;
  const draw=now=>{t0=t0||now;const t=(now-t0)/1000;
-  if(t>3.1){cv.remove();return done()}
+  if(t>4.4){cv.remove();return done()}
   if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
   g.clearRect(0,0,cv.width,cv.height);
   const r=img.getBoundingClientRect(),s=r.width/cols,far=Math.max(innerWidth,innerHeight)*.7;
-  for(const p of P){const u=Math.max(0,Math.min(1,(t-p.wait)/2.1)),e=1-(1-u)**3,
+  for(const p of P){const u=Math.max(0,Math.min(1,(t-p.wait)/3.4)),e=u*u*u*(u*(u*6-15)+10),
     sy=p.y*step,sh=Math.min(step,nh-sy),f=Math.max(0,Math.min(1,(.97-sy/nh)/.47));
    if(!f||!u)continue;
    const size=s*(.45+.6*e);
@@ -642,24 +642,27 @@ try{
  for(const[k,a,c]of[['position',pos,3],['aNormal',nor,3],['aLum',lum,1],['aRand',rnd,1]])geo.setAttribute(k,new THREE.BufferAttribute(a,c));
  geo.setDrawRange(0,n);
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const U={uTime:{value:0},uIn:{value:still?1:0},uSize:{value:10},uGlint:{value:-9},uShine:{value:99},uHead:{value:new THREE.Vector2()},uLight:{value:new THREE.Vector3(-1,.8,1.4)}};
+ const U={uTime:{value:0},uIn:{value:still?1:0},uSize:{value:10},uGlint:{value:-9},uShine:{value:99},uHead:{value:new THREE.Vector2()},uFar:{value:6},uFly:{value:still?0:1},uLight:{value:new THREE.Vector3(-1,.8,1.4)}};
  const mat=(v,f)=>new THREE.ShaderMaterial({uniforms:U,vertexShader:v,fragmentShader:f,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
  const bust=new THREE.Points(geo,mat(`
   attribute vec3 aNormal;attribute float aLum,aRand;
-  uniform float uTime,uIn,uSize,uGlint,uShine;uniform vec2 uHead;uniform vec3 uLight;
+  uniform float uTime,uIn,uSize,uGlint,uShine,uFar,uFly;uniform vec2 uHead;uniform vec3 uLight;
   varying float vB,vG,vS;
   void main(){
    float head=smoothstep(.2,.7,position.y),a=uHead.x*(.25+.75*head),b=uHead.y*head;
    mat3 ry=mat3(cos(a),0.,-sin(a),0.,1.,0.,sin(a),0.,cos(a)),rx=mat3(1.,0.,0.,0.,cos(b),sin(b),0.,-sin(b),cos(b));
    mat3 turn=ry*rx;vec3 nn=turn*aNormal,h=turn*position+nn*sin(uTime*1.4+aRand*60.)*.004;
-   float r2=fract(sin(aRand*91.7)*43758.5453),t=clamp((uIn-aRand*.45)/.55,0.,1.);
-   float e=t<.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.,an=aRand*6.2831853;
-   vec3 p=mix(vec3(cos(an),sin(an),0.)*(1.05+(r2-.5)*.06),h,e);
-   p+=vec3(sin(aRand*40.+uTime*.3),cos(aRand*31.),.9+r2*1.4)*sin(e*3.14159)*.3;
+   float r2=fract(sin(aRand*91.7)*43758.5453),t=clamp((uIn-aRand*.35)/.65,0.,1.);
+   float e=t*t*t*(t*(t*6.-15.)+10.),an=aRand*6.2831853;
+   vec3 p=mix(vec3(cos(an),sin(an),0.)*uFar*(1.05+r2*.5),h,e);
+   p+=vec3(sin(aRand*40.+uTime*.3),cos(aRand*31.),.9+r2*1.4)*pow(sin(e*3.14159),2.)*.18;
    vec3 to=uLight-p;float lit=max(dot(nn,normalize(to)),0.)/(1.+dot(to,to)*.6);
    float band=h.y-h.x*.5-uShine;vS=exp(-band*band*12.);
    vG=smoothstep(.07,0.,abs(position.x-uGlint))*step(.55,aLum);
    vB=(.04+pow(aLum,1.5)*.85)*(.75+lit*1.1)*(.7+r2*.5)+vS*.5*(.2+aLum)+vG*.5;
+   vB+=(1.-e)*.3*uFly;
+   vB*=mix(1.,smoothstep(0.,.25,t),uFly);
+   vB*=mix(1.,.75*clamp((.97-(1.4-h.y)/2.8)/.47,0.,1.),uFly);
    vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
    gl_PointSize=uSize*(.55+r2*r2*1.1)*(1.+vS*.4)/-mv.z;
   }`,`
@@ -668,7 +671,7 @@ try{
    float r=length(gl_PointCoord-.5);if(r>.5)discard;
    vec3 ink=mix(vec3(.79,.83,.72),vec3(.94,.9,.78),clamp(vS,0.,1.)*.6);
    ink=mix(ink,vec3(.5,.66,.64),clamp(vG,0.,1.)*.7);
-   gl_FragColor=vec4(ink*vB*exp(-r*r*12.),1.);
+   gl_FragColor=vec4(ink,clamp(vB*1.5*exp(-r*r*10.),0.,1.));
   }`));
  bust.frustumCulled=false;
  const dp=new Float32Array(600*3);for(let i=0;i<600;i++)dp.set([(Math.random()-.5)*3,(Math.random()-.5)*3,Math.random()-.7],i*3);
@@ -676,33 +679,42 @@ try{
  const dust=new THREE.Points(dg,mat(`
   uniform float uTime,uSize;
   void main(){vec3 p=position;p.y=mod(p.y+uTime*.03+1.5,3.)-1.5;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*.8/-mv.z;}`,`
-  void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(vec3(.79,.83,.72)*.22*exp(-r*r*16.),1.);}`));
+  void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(vec3(.79,.83,.72),.22*exp(-r*r*16.));}`));
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:false});
  const dpr=Math.min(devicePixelRatio||1,2);renderer.setPixelRatio(dpr);
  const cv=renderer.domElement;cv.setAttribute('role','img');cv.setAttribute('aria-label','Portrait of Anjan Limbu made of dots');box.append(cv);
  const scene=new THREE.Scene();scene.add(bust,dust);
  const camera=new THREE.PerspectiveCamera(30,1,.1,100);
- const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ let flying=!still;
+ const resize=()=>{let w=cv.clientWidth,h=cv.clientHeight;
+  if(flying){const r=box.getBoundingClientRect();w=r.width*1.4;h=r.height*1.4;
+   const left=r.left-r.width*.2,top=r.top-r.height*.2,sw=innerWidth,sh=innerHeight;
+   if(!w||!h)return;
+   if(cv.width!==Math.floor(sw*dpr)||cv.height!==Math.floor(sh*dpr))renderer.setSize(sw,sh,false);camera.aspect=w/h;camera.setViewOffset(w,h,-left,-top,sw,sh);
+   const cx=left+w/2,cy=top+h/2;U.uFar.value=Math.hypot(Math.max(cx,sw-cx),Math.max(cy,sh-cy))*2.8/h;
+  }else{if(!w||!h)return;renderer.setSize(w,h,false);camera.clearViewOffset();camera.aspect=w/h;camera.updateProjectionMatrix()}
   const tn=Math.tan(Math.PI/12),dist=1.4/tn;camera.position.z=dist;
-  const imgPx=h*dpr/1.4,spacing=Math.sqrt(imgPx*imgPx*W/H/N);
-  U.uSize.value=spacing*2.2*dist};
+  const imgPx=h*dpr/1.4,spacing=Math.sqrt(imgPx*imgPx*AW/2/N);
+  U.uSize.value=spacing*2*dist};
+ const land=()=>{flying=false;U.uFly.value=0;cv.style.cssText='';box.append(cv);resize()};
+ if(flying){document.body.append(cv);cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:50;pointer-events:none'}
  resize();new ResizeObserver(resize).observe(cv);
  let px=0,py=0,last=-9e9,seen=true,raf=0,t0=0,prev=0;
  const move=e=>{const r=cv.getBoundingClientRect();px=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));py=Math.max(-1,Math.min(1,1-(e.clientY-r.top)/r.height*2));last=performance.now()};
  addEventListener('pointermove',move);addEventListener('pointerdown',move);
  const want=new THREE.Vector3();
- const frame=now=>{t0=t0||now;const t=(now-t0)/1000,k=1-Math.exp(-Math.min(.05,(now-prev)/1000)*3);prev=now;
-  if(!still){U.uTime.value=t;U.uIn.value=Math.min(1,t/2.6);
+ const frame=now=>{t0=t0||now;const t=(now-t0)/1000,k=1-Math.exp(-Math.min(.05,(now-prev)/1000)*2);prev=now;
+  if(!still){U.uTime.value=t;U.uIn.value=Math.min(1,t/4.5);
+   if(flying){if(t<4.5)resize();else land()}
    const idle=now-last>2000,hx=idle?.7*Math.sin(.45*t):px,hy=idle?.4*Math.cos(.33*t):py;
    want.set(hx*1.2,hy*1.1,1.2);U.uLight.value.lerp(want,k);
    const h=U.uHead.value;h.x+=(hx*.28-h.x)*k;h.y+=(-hy*.12-h.y)*k;
-   const s=(t-2.3)/2.2;U.uShine.value=s<0||s>1?99:1.8-(1-(1-s)**2)*3.6;
-   const g=((t-4.6)%4.2)/.9;U.uGlint.value=t>4.6&&g<1?-AW/2+g*AW:-9}
+   const s=(t-4.1)/2.8;U.uShine.value=s<0||s>1?99:1.8-(1-(1-s)**2)*3.6;
+   const g=((t-7)%5)/1.4;U.uGlint.value=t>7&&g<1?-AW/2+g*AW:-9}
   renderer.render(scene,camera);
   raf=!still&&seen?requestAnimationFrame(frame):0};
- new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(frame)}).observe(box);
-}catch(err){console.warn(err);fallback()}
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen&&flying)land();if(seen&&!raf)raf=requestAnimationFrame(frame)}).observe(box);
+}catch(err){console.warn(err);document.querySelectorAll('body>canvas[role=img],.photo>canvas').forEach(c=>c.remove());fallback()}
 }
 </script>
 <style>
