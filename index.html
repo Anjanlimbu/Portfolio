@@ -1082,4 +1082,50 @@ h2.rv.in,h3.rv.in,label.rv.in,p.rv.in,.row.rv.in,.card.rv.in{animation-name:soft
  -webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 97%);
  mask-image:linear-gradient(to bottom,#000 50%,transparent 97%)}
 </style>
+<style>
+/* 1. 3D figure melts into the page at the bottom; 2. a soft hole opens in it under the pointer */
+.hero .photo.cloud>canvas{
+ --fade:linear-gradient(to bottom,#000 38%,transparent 75%);
+ --hole:radial-gradient(circle var(--hr,0px) at calc(var(--hx,0px) + var(--ox,0px)) calc(var(--hy,0px) + var(--oy,0px)),transparent 55%,#000 100%);
+ -webkit-mask-image:var(--fade),var(--hole);mask-image:var(--fade),var(--hole);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+/* 3. your real photo, visible only inside that hole */
+.photo .reveal{position:absolute;inset:0;pointer-events:none;
+ -webkit-mask-image:radial-gradient(circle var(--hr,0px) at var(--hx,0px) var(--hy,0px),#000 55%,transparent 100%);
+ mask-image:radial-gradient(circle var(--hr,0px) at var(--hx,0px) var(--hy,0px),#000 55%,transparent 100%)}
+.hero .photo .reveal img{width:100%;height:100%;object-fit:contain;opacity:1;
+ -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 97%);
+ mask-image:linear-gradient(to bottom,#000 55%,transparent 97%)}
+.photo .tint{display:none}
+html.peek .smoke{opacity:0}
+</style>
+<script>
+(()=>{
+const PHOTO='photo.png'; /* the picture shown inside the circle */
+const box=document.querySelector('div.photo');
+if(!box)return;
+const layer=document.createElement('div');layer.className='reveal';layer.setAttribute('aria-hidden','true');
+const pic=new Image();pic.alt='';pic.onerror=()=>layer.remove();pic.src=PHOTO;
+layer.append(pic);box.append(layer);
+let x=0,y=0,tx=0,ty=0,r=0,tr=0,raf=0;
+const frame=()=>{
+ x+=(tx-x)*.2;y+=(ty-y)*.2;r+=(tr-r)*.12;
+ const w=box.offsetWidth,h=box.offsetHeight,set=(k,v)=>box.style.setProperty(k,v+'px');
+ set('--hx',x);set('--hy',y);set('--hr',r);set('--ox',w*.2);set('--oy',h*.2);
+ raf=Math.abs(tr-r)+Math.abs(tx-x)+Math.abs(ty-y)>.3?requestAnimationFrame(frame):0};
+const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+const hide=()=>{tr=0;document.documentElement.classList.remove('peek');go()};
+const aim=e=>{
+ const b=box.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;
+ if(px<0||py<0||px>b.width||py>b.height)return hide();
+ tx=px/b.width*box.offsetWidth;ty=py/b.height*box.offsetHeight;
+ if(r<1){x=tx;y=ty}
+ tr=box.offsetWidth*.36; /* circle size */
+ document.documentElement.classList.add('peek');go()};
+addEventListener('pointermove',aim);addEventListener('pointerdown',aim);
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')hide()});
+addEventListener('pointercancel',hide);addEventListener('scroll',hide,{passive:true});
+document.documentElement.addEventListener('pointerleave',hide);
+})();
+</script>
 </body></html>
