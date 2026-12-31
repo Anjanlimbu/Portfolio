@@ -1086,13 +1086,9 @@ h2.rv.in,h3.rv.in,label.rv.in,p.rv.in,.row.rv.in,.card.rv.in{animation-name:soft
 /* 1. 3D figure melts into the page at the bottom; 2. a soft hole opens in it under the pointer */
 .hero .photo.cloud>canvas{
  --fade:linear-gradient(to bottom,#000 38%,transparent 75%);
- --hole:radial-gradient(circle var(--hr,0px) at calc(var(--hx,0px) + var(--ox,0px)) calc(var(--hy,0px) + var(--oy,0px)),transparent 55%,#000 100%);
- -webkit-mask-image:var(--fade),var(--hole);mask-image:var(--fade),var(--hole);
- -webkit-mask-composite:source-in;mask-composite:intersect}
+ -webkit-mask-image:var(--fade);mask-image:var(--fade)}
 /* 3. your real photo, visible only inside that hole */
-.photo .reveal{position:absolute;inset:0;pointer-events:none;
- -webkit-mask-image:radial-gradient(circle var(--hr,0px) at var(--hx,0px) var(--hy,0px),#000 55%,transparent 100%);
- mask-image:radial-gradient(circle var(--hr,0px) at var(--hx,0px) var(--hy,0px),#000 55%,transparent 100%)}
+.photo .reveal{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .hero .photo .reveal img{width:100%;height:100%;object-fit:contain;opacity:1;
  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 97%);
  mask-image:linear-gradient(to bottom,#000 55%,transparent 97%)}
@@ -1107,20 +1103,40 @@ if(!box)return;
 const layer=document.createElement('div');layer.className='reveal';layer.setAttribute('aria-hidden','true');
 const pic=new Image();pic.alt='';pic.onerror=()=>layer.remove();pic.src=PHOTO;
 layer.append(pic);box.append(layer);
-let x=0,y=0,tx=0,ty=0,r=0,tr=0,raf=0;
-const frame=()=>{
+const SIZE=.13; /* overall size of the shape, as a share of the photo width */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let x=0,y=0,tx=0,ty=0,r=0,tr=0,raf=0,blobs=[];
+/* a fresh set of uneven blobs each time the pointer arrives */
+const shuffle=()=>blobs=Array.from({length:6},(_,i)=>{const a=i/5*6.283+rnd(-.5,.5),d=i?rnd(.45,1.05):0;
+ return{dx:Math.cos(a)*d,dy:Math.sin(a)*d,w:i?rnd(.35,.95):1,h:i?rnd(.35,.95):1,v:rnd(1.5,3.5),p:rnd(0,6.28)}});
+const mask=(el,images,mode)=>{const s=el.style;s.maskImage=s.webkitMaskImage=images;
+ s.maskComposite=images?mode[0]:'';s.webkitMaskComposite=images?mode[1]:''};
+const frame=now=>{
  x+=(tx-x)*.2;y+=(ty-y)*.2;r+=(tr-r)*.12;
- const w=box.offsetWidth,h=box.offsetHeight,set=(k,v)=>box.style.setProperty(k,v+'px');
- set('--hx',x);set('--hy',y);set('--hr',r);set('--ox',w*.2);set('--oy',h*.2);
- raf=Math.abs(tr-r)+Math.abs(tx-x)+Math.abs(ty-y)>.3?requestAnimationFrame(frame):0};
+ const cv=box.querySelector(':scope>canvas'),open=r>.5;
+ layer.style.visibility=open?'visible':'hidden';
+ if(!open){mask(layer,'',[]);if(cv)mask(cv,'',[]);if(!tr){r=0;raf=0;return}}
+ else{
+  const t=now/1000,w=box.offsetWidth,h=box.offsetHeight,show=[],holes=[];
+  for(const b of blobs){
+   const k=1+.35*Math.sin(t*b.v+b.p), /* each blob grows and shrinks on its own */
+    ew=(r*b.w*k).toFixed(1),eh=(r*b.h*(2-k)).toFixed(1),
+    bx=x+b.dx*r+Math.sin(t*b.v*.7+b.p)*r*.15,by=y+b.dy*r+Math.cos(t*b.v*.6+b.p)*r*.15;
+   show.push(`radial-gradient(ellipse ${ew}px ${eh}px at ${bx}px ${by}px,#000 70%,transparent 100%)`);
+   holes.push(`radial-gradient(ellipse ${ew}px ${eh}px at ${bx+w*.2}px ${by+h*.2}px,transparent 70%,#000 100%)`);
+  }
+  mask(layer,show.join(),['add','source-over']);
+  if(cv)mask(cv,['var(--fade)',...holes].join(),['intersect','source-in']);
+ }
+ raf=requestAnimationFrame(frame)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const hide=()=>{tr=0;document.documentElement.classList.remove('peek');go()};
 const aim=e=>{
  const b=box.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;
  if(px<0||py<0||px>b.width||py>b.height)return hide();
  tx=px/b.width*box.offsetWidth;ty=py/b.height*box.offsetHeight;
- if(r<1){x=tx;y=ty}
- tr=box.offsetWidth*.36; /* circle size */
+ if(!tr){shuffle();if(r<1){x=tx;y=ty}}
+ if(!tr)tr=box.offsetWidth*SIZE*rnd(.8,1.25); /* a different size on every visit */
  document.documentElement.classList.add('peek');go()};
 addEventListener('pointermove',aim);addEventListener('pointerdown',aim);
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')hide()});
