@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-vc-generated-classes="cls:2" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+      .cls-2{fill:url(#linear-gradient-2)}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="1239.576" y1="444.099" x2="1239.576" y2="843.552" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c8a96a"/>
+      <stop offset="1" stop-color="#625334"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="1239.5" y1="863" x2="1239.5" y2="896" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c8a96a"/>
+      <stop offset="1" stop-color="#625334"/>
+    </linearGradient>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="logo.svg">
+      <path d="M1035.916 843.552 L1239.576 444.099 L1443.237 843.552 L1295.57 843.552 C1296.985 802.686 1307.803 774.477 1328.024 750.067 L1248.263 567.716 L1249.359 723.735 C1261.238 727.694 1269.79 738.778 1269.79 751.833 C1269.79 768.209 1256.335 781.484 1239.736 781.484 C1223.138 781.484 1209.683 768.209 1209.683 751.833 C1209.683 740.404 1216.237 730.485 1225.841 725.536 L1225.863 723.999 L1224.776 569.091 L1151.449 751.717 C1172.643 777.597 1183.185 805.918 1183.075 843.552 Z" class="cls-1"/>
+      <rect x="1183" y="863" width="113" height="33" class="cls-2"/>
+    </g>
+  </g>
+</svg>
